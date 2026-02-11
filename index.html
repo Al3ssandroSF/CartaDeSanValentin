@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>San Valentín 💘</title>
+
+<style>
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background: url("fondo.png") center/cover no-repeat fixed;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+}
+
+/* ===== IMAGEN FELIZ DIA ===== */
+.feliz-dia {
+    position: fixed;
+    top: 40px;
+    left: 40px;
+    width: 460px;
+    max-width: 45vw;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* ===== GIF IZQUIERDA ===== */
+.gif-izquierda {
+    position: fixed;
+    left: 20px;
+    bottom: 20px;
+    width: 220px;
+    max-width: 45vw;
+    z-index: 0;
+    opacity: 0.95;
+    pointer-events: none;
+}
+
+@media (max-width: 768px) {
+    .gif-izquierda {
+        width: 140px;
+        left: 10px;
+        bottom: 10px;
+    }
+
+    .feliz-dia {
+        width: 260px;
+        top: 15px;
+        left: 15px;
+    }
+}
+
+/* ===== SOBRE ===== */
+.sobre {
+    position: relative;
+    width: 320px;
+    height: 220px;
+    background: rgba(255,255,255,0.9);
+    border-radius: 20px;
+    box-shadow: 0 20px 45px rgba(0,0,0,0.35);
+    cursor: pointer;
+    backdrop-filter: blur(4px);
+}
+
+/* ===== BOTÓN ABRIR ===== */
+.abrir {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: #e63946;
+    color: white;
+    padding: 18px 40px;
+    border-radius: 50px;
+    font-size: 18px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+    animation: latido 1.5s infinite, vibrar 3s infinite;
+}
+
+@keyframes latido {
+    0%,100% { transform: translate(-50%,-50%) scale(1); }
+    50% { transform: translate(-50%,-50%) scale(1.12); }
+}
+
+@keyframes vibrar {
+    0%,90%,100% { transform: translate(-50%,-50%); }
+    92% { transform: translate(-48%,-50%); }
+    94% { transform: translate(-52%,-50%); }
+}
+
+/* ===== CARTA ===== */
+.carta {
+    display: none;
+    background: rgba(255,255,255,0.96);
+    width: 92%;
+    max-width: 650px;
+    padding: 32px 26px;
+    border-radius: 24px;
+    text-align: center;
+    box-shadow: 0 18px 40px rgba(0,0,0,0.35);
+    animation: abrirCarta 1.3s ease forwards;
+}
+
+@keyframes abrirCarta {
+    from { transform: scaleY(0); opacity: 0; }
+    to { transform: scaleY(1); opacity: 1; }
+}
+
+h1 { color: #e63946; }
+
+p {
+    color: #333;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+button {
+    margin: 10px;
+    padding: 15px 30px;
+    font-size: 16px;
+    border: none;
+    border-radius: 30px;
+    background: #e63946;
+    color: white;
+    cursor: pointer;
+}
+
+#btnNo { background: #999; }
+
+#mensaje, #mensajeClick {
+    margin-top: 25px;
+    font-size: 17px;
+    line-height: 1.9;
+    color: #555;
+    text-align: justify;
+    white-space: pre-line;
+}
+
+/* ===== EMOJIS ===== */
+.emoji {
+    position: fixed;
+    font-size: 24px;
+    cursor: pointer;
+    animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+    from { transform: translateY(0) rotate(0deg); opacity: 0; }
+    10% { opacity: 1; }
+    to { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+}
+</style>
+
+<script>
+let texto = `
+Andrea,
+
+Quién diría que algo tan simple como un juego
+iba a cambiar tanto mis días.
+Empezamos hablando sin darnos cuenta,
+cada vez más seguido, y poco a poco
+comenzamos a conectar de una forma muy especial.
+
+Me gustó cómo eres,
+cómo piensas,
+cómo me haces sentir incluso a la distancia.
+Sin buscarlo, empezamos a gustarnos.
+Y hoy puedo decir con el corazón en la mano
+que me importas muchísimo.
+
+Y quiero que lo sepas con claridad:
+Te amo.
+Te amo por quien eres,
+por cómo llegaste a mi vida
+y por todo lo bonito que despertaste en mí.
+Te amo mucho, Andrea. ❤️
+
+No quiero apresurar nada ni prometer más de lo que puedo dar,
+pero sí quiero decirte:
+Este año voy a ir a conocerte.
+Quiero verte,abrazarte,besarte,escucharte reír,
+compartir momentos juntos,
+mirarte a los ojos y confirmar en persona
+todo lo que ya siento por ti.
+
+Gracias por aparecer en mi vida,
+por quedarte y por decir que sí.
+Para mí, eso significa más de lo que imaginas 💕
+
+Y si algún día te preguntas
+por qué llegué a quererte así,
+recuerda que no fue de golpe:
+fue mensaje a mensaje,
+risa a risa,
+hasta que sin darme cuenta
+mi lugar seguro empezó a ser pensar en ti. 💘
+
+TE AMOOO OSITA BOBITA 💕
+`;
+
+let i = 0;
+
+function abrirSobre() {
+    const audio = document.getElementById("audio");
+    audio.volume = 0.25;
+    audio.play();
+
+    document.querySelector(".feliz-dia").style.display = "none";
+
+    document.getElementById("sobre").style.display = "none";
+    document.getElementById("carta").style.display = "block";
+}
+
+function mostrarPregunta() {
+    document.getElementById("opciones").style.display = "block";
+}
+
+function respuestaSi() {
+    document.getElementById("mensaje").innerHTML = "";
+    i = 0;
+    escribirLetra();
+}
+
+function escribirLetra() {
+    if (i < texto.length) {
+        document.getElementById("mensaje").innerHTML += texto.charAt(i);
+        i++;
+        setTimeout(escribirLetra, 35);
+    }
+}
+
+function desaparecerNo() {
+    document.getElementById("btnNo").style.display = "none";
+}
+
+const emojis = ["❤️","💖","💘","🌸"];
+const frases = [
+    "Eres mi lugar seguro ❤️",
+    "Te amo mucho 💖",
+    "Pienso en ti siempre 💘"
+];
+
+function crearEmoji() {
+    const e = document.createElement("div");
+    e.className = "emoji";
+    e.style.left = Math.random() * 100 + "vw";
+    e.style.fontSize = (20 + Math.random() * 20) + "px";
+    e.style.animationDuration = (5 + Math.random() * 5) + "s";
+    e.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+
+    e.onclick = () => {
+        document.getElementById("mensajeClick").innerText =
+        frases[Math.floor(Math.random() * frases.length)];
+        e.remove();
+    };
+
+    document.body.appendChild(e);
+    setTimeout(() => e.remove(), 10000);
+}
+
+setInterval(crearEmoji, 450);
+</script>
+</head>
+
+<body>
+
+<!-- IMAGEN FELIZ DIA -->
+<img src="felizdia.png" class="feliz-dia" alt="Feliz día">
+
+<!-- GIF IZQUIERDA -->
+<img src="cora.gif" class="gif-izquierda" alt="corazon animado">
+
+<audio id="audio" loop>
+    <source src="AprendiDeTi.mp3" type="audio/mpeg">
+</audio>
+
+<!-- SOBRE -->
+<div id="sobre" class="sobre" onclick="abrirSobre()">
+    <div class="abrir">❤️ Abrir</div>
+</div>
+
+<!-- CARTA -->
+<div id="carta" class="carta">
+    <h1>💘 Andrea 💘</h1>
+
+    <p>Hay cosas que se sienten y no siempre se dicen…</p>
+
+    <button onclick="mostrarPregunta()">💘 ¿Quieres ser mi San Valentín? 💘</button>
+
+    <div id="opciones" style="display:none;">
+        <button onclick="respuestaSi()">💖 Sí 💖</button>
+        <button id="btnNo" onmouseenter="desaparecerNo()">🙈 No 🙈</button>
+    </div>
+
+    <div id="mensaje"></div>
+    <div id="mensajeClick"></div>
+
+    <p style="margin-top:30px;">
+        Con todo mi cariño,<br>
+        <strong>Alessandro ❤️</strong>
+    </p>
+</div>
+
+</body>
+</html>
